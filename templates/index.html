@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J.A.R.V.I.S. - Black Edition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <canvas id="spaceCanvas"></canvas>
+    
+    <div class="hud-overlay">
+        <div class="scan-line"></div>
+        
+        <header class="jarvis-header">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">ONLINE</span>
+            </div>
+            <h1 class="jarvis-title">J.A.R.V.I.S.</h1>
+            <button class="clear-btn" onclick="clearChat()">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                </svg>
+            </button>
+        </header>
+        
+        <div class="arc-reactor-container">
+            <div class="hud-ring hud-ring-1"></div>
+            <div class="hud-ring hud-ring-2"></div>
+            <div class="hud-ring hud-ring-3"></div>
+            
+            <div class="arc-reactor">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+                <div class="core"></div>
+                <div class="core-glow"></div>
+            </div>
+            
+            <canvas id="audioVisualizer"></canvas>
+        </div>
+        
+        <div class="status-display">
+            <span class="status-label" id="statusLabel">AGUARDANDO "JARVIS"</span>
+        </div>
+        
+        <div class="transcript-container">
+            <div class="transcript" id="transcript"></div>
+        </div>
+        
+        <div class="side-indicators left">
+            <div class="indicator">
+                <span class="indicator-label">SYS</span>
+                <div class="indicator-bar"><div class="indicator-fill" style="width: 85%"></div></div>
+            </div>
+            <div class="indicator">
+                <span class="indicator-label">NET</span>
+                <div class="indicator-bar"><div class="indicator-fill" style="width: 92%"></div></div>
+            </div>
+            <div class="indicator">
+                <span class="indicator-label">AI</span>
+                <div class="indicator-bar"><div class="indicator-fill" style="width: 100%"></div></div>
+            </div>
+        </div>
+        
+        <div class="side-indicators right">
+            <div class="indicator">
+                <span class="indicator-label">PWR</span>
+                <div class="indicator-bar"><div class="indicator-fill" style="width: 98%"></div></div>
+            </div>
+            <div class="indicator">
+                <span class="indicator-label">MEM</span>
+                <div class="indicator-bar"><div class="indicator-fill" style="width: 67%"></div></div>
+            </div>
+            <div class="indicator">
+                <span class="indicator-label">CPU</span>
+                <div class="indicator-bar"><div class="indicator-fill" style="width: 43%"></div></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-reactor">
+            <div class="loading-ring"></div>
+            <div class="loading-ring loading-ring-2"></div>
+            <div class="loading-core"></div>
+        </div>
+        <p class="loading-text">INICIALIZANDO...</p>
+        <div class="loading-progress">
+            <div class="loading-progress-bar" id="loadingBar"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+                  </html>
